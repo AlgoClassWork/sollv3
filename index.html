@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SOLL AGENCY - A high-end creative agency based in Los Angeles. We craft digital experiences, brand identities, and cinematic storytelling for global clients.">
+    <meta name="keywords" content="creative agency, web design, branding, los angeles, digital experience, luxury design, SOLL">
+    <meta name="author" content="SOLL Agency">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://soll.agency/">
+    <meta property="og:title" content="SOLL AGENCY - Sleek. Smart. Soll.">
+    <meta property="og:description" content="We craft digital experiences that feel like a high-end editorial. Every pixel is placed with intention.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?q=80&w=1200&auto=format&fit=crop">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://soll.agency/">
+    <meta property="twitter:title" content="SOLL AGENCY - Sleek. Smart. Soll.">
+    <meta property="twitter:description" content="We craft digital experiences that feel like a high-end editorial. Every pixel is placed with intention.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?q=80&w=1200&auto=format&fit=crop">
+
+    <title>SOLL AGENCY - Sleek. Smart. Soll.</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◾️</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=DM+Sans:opsz,wght@9..40,300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': '#3E0E12', // Deep Burgundy from ref
+                        'brand-accent': '#F32548',
+                        'brand-cream': '#F3F0EB', // Cream from ref
+                        'brand-dark': '#050505',
+                        'brand-brown': '#4A3B32', // Brown from ref
+                        'brand-burgundy': '#2D0A0D',
+                    },
+                    fontFamily: {
+                        'bodoni': ['"Bodoni Moda"', 'serif'],
+                        'playfair': ['"Playfair Display"', 'serif'],
+                        'sans': ['"DM Sans"', 'sans-serif'],
+                        'serif': ['"Bodoni Moda"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .rotateY-10 { transform: rotateY(10deg); }
+        .rotateY-0 { transform: rotateY(0deg); }
+        .preserve-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .scroll-line-horizontal { transition: width 0.1s ease-out; }
+        .cursor-none { cursor: none; }
+    </style>
+</head>
+<body class="font-sans antialiased text-brand-dark bg-brand-cream overflow-x-hidden selection:bg-brand-red selection:text-white">
+    
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" style="position:fixed;top:0;left:0;width:12px;height:12px;background:#F32548;border-radius:50%;pointer-events:none;z-index:999999;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.3s, transform 0.15s ease-out;"></div>
+    <div id="cursor-follower" style="position:fixed;top:0;left:0;width:40px;height:40px;border:1px solid rgba(243,37,72,0.4);border-radius:50%;pointer-events:none;z-index:999998;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.3s, width 0.3s, height 0.3s, border-color 0.3s;"></div>
+
+    <!-- Preloader -->
+    <div id="preloader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <div style="overflow:hidden;">
+            <h1 id="preloader-text" style="font-family:'Bodoni Moda',serif;font-size:15vw;color:#fff;transform:translateY(100%);opacity:0;">SOLL<span style="color:#F32548;">.</span></h1>
+        </div>
+        <div style="width:200px;height:2px;background:rgba(255,255,255,0.1);margin-top:30px;overflow:hidden;border-radius:2px;">
+            <div id="preloader-progress" style="width:0%;height:100%;background:#F32548;transition:width 0.1s linear;"></div>
+        </div>
+    </div>
+
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+    
+    <!-- Scroll Progress Bar -->
+    <div class="fixed top-0 left-0 h-1 bg-brand-red z-[2147483645] w-0" id="scroll-progress"></div>
+
+    <!-- Navigation (Upgraded - Floating Glass Pill) -->
+    <nav class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 w-auto max-w-[90vw] transition-all duration-500 mix-blend-difference text-white" id="main-nav">
+        <div class="backdrop-blur-xl bg-white/10 px-8 py-3 rounded-full border border-white/20 shadow-2xl flex items-center gap-8 md:gap-12 uppercase text-[10px] tracking-[0.2em] font-medium">
+            <a href="#home" class="hover:text-brand-accent transition-colors duration-300 relative group magnetic-wrap">
+                <span class="magnetic-area"></span>
+                <span class="text-content">Home</span>
+            </a>
+            <a href="#services" class="hover:text-brand-accent transition-colors duration-300 relative group magnetic-wrap">
+                <span class="magnetic-area"></span>
+                <span class="text-content">Services</span>
+            </a>
+            <a href="#portfolio" class="hover:text-brand-accent transition-colors duration-300 relative group magnetic-wrap">
+                <span class="magnetic-area"></span>
+                <span class="text-content">Work</span>
+            </a>
+            <a href="#about" class="hover:text-brand-accent transition-colors duration-300 relative group magnetic-wrap">
+                <span class="magnetic-area"></span>
+                <span class="text-content">Agency</span>
+            </a>
+            <a href="#contact" class="bg-white text-black px-4 py-1 rounded-full hover:bg-brand-accent hover:text-white transition-all duration-300 magnetic-wrap">
+                <span class="magnetic-area"></span>
+                <span>Let's Talk</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Button (Fixed Top Right) -->
+    <button class="fixed top-6 right-6 z-50 md:hidden w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 text-white mix-blend-difference" id="mobile-menu-btn">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Main Content Wrapper for Footer Reveal -->
+    <div class="relative z-10 bg-brand-cream shadow-2xl mb-0" id="main-content">
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black z-[60] transform translate-x-full transition-transform duration-500 flex flex-col justify-center items-center text-white">
+        <button id="close-menu-btn" class="absolute top-6 right-6 w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition duration-300">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="flex flex-col space-y-6 text-center">
+            <a href="#home" class="text-5xl font-bodoni italic hover:text-brand-accent transition duration-300">Home</a>
+            <a href="#services" class="text-5xl font-bodoni italic hover:text-brand-accent transition duration-300">Services</a>
+            <a href="#portfolio" class="text-5xl font-bodoni italic hover:text-brand-accent transition duration-300">Work</a>
+            <a href="#about" class="text-5xl font-bodoni italic hover:text-brand-accent transition duration-300">Agency</a>
+            <a href="#contact" class="text-5xl font-bodoni italic hover:text-brand-accent transition duration-300">Contact</a>
+        </div>
+        <div class="absolute bottom-10 text-[10px] uppercase tracking-widest opacity-50">
+            Soll Agency &copy; 2027
+        </div>
+    </div>
+        <a href="#services" class="hover:italic">Services</a>
+        <a href="#portfolio" class="hover:italic">Portfolio</a>
+        <a href="#contact" class="hover:italic">Contact</a>
+    </div>
+
+    <!-- Hero Section (Massive Creative Overhaul) -->
+    <div id="home">
+        <header class="relative h-screen w-full overflow-hidden flex flex-col justify-center items-center text-center bg-black text-white">
+            <!-- Background Video/Image -->
+            <div class="absolute inset-0 z-0 opacity-40">
+                <img src="https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?q=80&w=2670&auto=format&fit=crop" alt="Hero Background" class="w-full h-full object-cover hero-bg grayscale">
+            </div>
+
+            <!-- Graphic Elements -->
+            <div class="absolute inset-0 z-10 graphic-grid opacity-30"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[40vw] md:h-[40vw] wireframe-sphere opacity-30 animate-spin-slow pointer-events-none border-white/20"></div>
+
+            <!-- Content -->
+            <div class="relative z-20 flex flex-col items-center justify-center h-full w-full">
+                <div class="absolute top-32 left-0 w-full px-10 flex justify-between items-start text-xs uppercase tracking-[0.3em] opacity-70 mix-blend-difference">
+                    <span>Est. 2027</span>
+                    <span class="hidden md:block">Los Angeles, CA</span>
+                    <span>Creative Agency</span>
+                </div>
+
+                <h1 class="font-bodoni text-[15vw] leading-[0.8] tracking-tighter relative mix-blend-difference">
+                    <div class="overflow-hidden">
+                        <span class="block reveal-text origin-bottom">SOLL</span>
+                    </div>
+                    <div class="overflow-hidden flex items-center justify-center gap-4 md:gap-12">
+                        <span class="block reveal-text origin-bottom italic font-light text-white/80">AGENCY</span>
+                        <div class="w-16 h-16 md:w-32 md:h-32 rounded-full border border-white/30 flex items-center justify-center animate-spin-slow">
+                            <i class="fa-solid fa-star text-xs md:text-xl"></i>
+                        </div>
+                    </div>
+                </h1>
+
+                <div class="absolute bottom-12 left-0 w-full px-10 flex justify-between items-end">
+                    <div class="hidden md:block text-left max-w-xs text-xs leading-relaxed opacity-60">
+                        We craft digital experiences that feel like a high-end editorial. Every pixel is placed with intention.
+                    </div>
+                    <div class="flex flex-col items-center gap-4">
+                        <span class="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+                        <div class="w-[1px] h-16 bg-white/20 overflow-hidden">
+                            <div class="w-full h-full bg-white/80 scroll-line"></div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block text-right max-w-xs text-xs leading-relaxed opacity-60">
+                        Based in Los Angeles <br>
+                        Serving Global Clients
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- Social Proof (Moved & Upgraded - Double Ticker) -->
+    <section class="bg-black text-white py-16 border-b border-white/10 overflow-hidden relative z-20">
+        <div class="absolute inset-0 z-0 graphic-grid opacity-10 pointer-events-none"></div>
+        <div class="flex flex-col gap-8">
+            <!-- Row 1 -->
+            <div class="whitespace-nowrap animate-marquee flex items-center gap-24 opacity-60 hover:opacity-100 transition duration-500">
+                <span class="text-5xl font-bodoni italic">VOGUE</span> <span class="text-xs tracking-widest border border-white/30 px-2 py-1 rounded-full">FEATURED</span>
+                <span class="text-5xl font-bodoni italic">KINFOLK</span> <span class="text-xs tracking-widest border border-white/30 px-2 py-1 rounded-full">PARTNER</span>
+                <span class="text-5xl font-bodoni italic">TESLA</span> <span class="text-xs tracking-widest border border-white/30 px-2 py-1 rounded-full">INNOVATION</span>
+                <span class="text-5xl font-bodoni italic">LAND ROVER</span> <span class="text-xs tracking-widest border border-white/30 px-2 py-1 rounded-full">DESIGN</span>
+                <span class="text-5xl font-bodoni italic">DJI</span> <span class="text-xs tracking-widest border border-white/30 px-2 py-1 rounded-full">TECH</span>
+            </div>
+            <!-- Row 2 (Reverse) -->
+            <div class="whitespace-nowrap animate-marquee-reverse flex items-center gap-24 opacity-40 hover:opacity-100 transition duration-500">
+                <span class="text-5xl font-bodoni italic">MINI</span> <span class="text-xs tracking-widest border border-white/30 px-2 py-1 rounded-full">AUTO</span>
+                <span class="text-5xl font-bodoni italic">CHANEL</span> <span class="text-xs tracking-widest border border-white/30 px-2 py-1 rounded-full">LUXURY</span>
+                <span class="text-5xl font-bodoni italic">AESOP</span> <span class="text-xs tracking-widest border border-white/30 px-2 py-1 rounded-full">RETAIL</span>
+                <span class="text-5xl font-bodoni italic">RIMOWA</span> <span class="text-xs tracking-widest border border-white/30 px-2 py-1 rounded-full">TRAVEL</span>
+                <span class="text-5xl font-bodoni italic">LEICA</span> <span class="text-xs tracking-widest border border-white/30 px-2 py-1 rounded-full">PHOTO</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section (Upgraded - Text Reveal on Scroll) -->
+    <section class="py-32 bg-brand-cream text-brand-red relative z-20 overflow-hidden">
+        <div class="absolute inset-0 z-0 graphic-grid-dark opacity-20"></div>
+        <div class="container mx-auto px-4 text-center max-w-5xl relative z-10">
+            <p class="text-xs tracking-[0.2em] uppercase mb-12 text-brand-red/60">Our Philosophy</p>
+            
+            <h2 class="text-4xl md:text-7xl font-bold leading-[1.1] mb-16 uppercase tracking-tight relative text-reveal-scroll">
+                OUR WORK IS DESIGNED TO <span class="font-bodoni italic font-normal text-brand-accent">Turn</span> HEADS, STIR EMOTIONS & MAKE YOUR PRESENCE <span class="font-bodoni italic font-normal text-brand-accent">Impossible</span> TO IGNORE
+            </h2>
+
+            <div class="flex justify-center">
+                <a href="#contact" class="group relative inline-flex items-center justify-center w-48 h-48 rounded-full border border-brand-red/20 overflow-hidden hover:border-brand-red transition duration-500">
+                    <div class="absolute inset-0 bg-brand-red transform scale-0 group-hover:scale-100 transition duration-500 rounded-full"></div>
+                    <span class="relative z-10 text-xs uppercase tracking-widest group-hover:text-white transition duration-300">Work With Us</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Moved Here - Broken Grid) -->
+    <section class="py-32 bg-black text-white relative overflow-hidden min-h-screen flex items-center">
+        <div class="absolute inset-0 z-0 graphic-grid opacity-30"></div>
+        <div class="absolute top-10 right-10 w-[500px] h-[500px] wireframe-sphere opacity-10 animate-spin-slow pointer-events-none"></div>
+        
+        <div class="container mx-auto px-4 relative z-10 broken-grid-container">
+            <div class="col-span-12 md:col-span-4 flex items-end">
+                <h2 class="scattered-text text-white">WE</h2>
+            </div>
+            <div class="col-span-6 md:col-span-3 mt-10 md:mt-0">
+                <div class="aspect-[3/4] overflow-hidden rounded-lg scattered-img transform rotate-3 hover:rotate-0 transition duration-500">
+                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=2550&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
+                </div>
+            </div>
+            <div class="col-span-6 md:col-span-5 flex justify-center items-center">
+                <h2 class="scattered-text outline-text italic">ARE</h2>
+            </div>
+            <div class="col-span-12 md:col-span-6 md:col-start-2 mt-10">
+                <h2 class="scattered-text text-white text-right md:text-left">SHAPING</h2>
+            </div>
+            <div class="col-span-6 md:col-span-3 md:col-start-8 -mt-20 z-20">
+                <div class="aspect-square overflow-hidden rounded-full border border-white/20 scattered-img transform -rotate-6 hover:rotate-0 transition duration-500">
+                    <img src="https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?q=80&w=2670&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
+                </div>
+            </div>
+            <div class="col-span-12 text-center mt-10 relative">
+                <h2 class="scattered-text outline-text italic text-[15vw] leading-none">FUTURE</h2>
+                <p class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-sm md:text-base max-w-md font-sans normal-case tracking-normal text-white/80 bg-black/50 backdrop-blur-md p-6 border border-white/10">
+                    We don't just build websites; we craft digital experiences that feel like a high-end editorial. Every pixel is placed with intention.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Upgraded - Interactive Cards) -->
+    <section id="services" class="bg-brand-cream pb-32 relative pt-20">
+        <div class="w-full px-2 md:px-6">
+            <!-- Service 1 -->
+            <div class="sticky top-4 mb-4 rounded-t-[40px] overflow-hidden shadow-2xl transform transition-transform duration-500 hover:-translate-y-4 group min-h-[85vh] flex flex-col cursor-none service-card">
+                <div class="bg-brand-red text-white p-6 flex justify-between items-center uppercase text-sm tracking-widest relative z-20">
+                    <span>01 / Brand Identity</span>
+                    <span>Starting at $5,500</span>
+                </div>
+                <div class="bg-[#2a0a0d] flex-1 p-8 md:p-24 text-white flex flex-col md:flex-row gap-12 md:gap-24 items-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] mix-blend-overlay"></div>
+                    <div class="absolute -bottom-20 -right-20 text-[30vw] font-bodoni opacity-5 select-none pointer-events-none leading-none text-white">01</div>
+                    <div class="flex-1 relative z-10">
+                        <h3 class="text-6xl md:text-8xl font-bodoni italic mb-10 leading-none">Brand <br> Identity</h3>
+                        <p class="text-white/70 leading-relaxed mb-12 text-lg md:text-xl max-w-xl">We don't just design logos. We build visual belief systems. A complete overhaul of how the world perceives your value.</p>
+                        <ul class="space-y-4 text-base md:text-lg opacity-60 font-light">
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> Logo Design & Variations</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> Comprehensive Color Systems</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> Typography & Type Hierarchy</li>
+                        </ul>
+                    </div>
+                    <div class="w-full md:w-[40%] aspect-[3/4] md:aspect-[4/5] rounded-[30px] overflow-hidden relative group-hover:scale-[1.02] transition duration-700">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2670&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="sticky top-8 mb-4 rounded-t-[40px] overflow-hidden shadow-2xl transform transition-transform duration-500 hover:-translate-y-4 group min-h-[85vh] flex flex-col cursor-none service-card">
+                <div class="bg-brand-brown text-white p-6 flex justify-between items-center uppercase text-sm tracking-widest relative z-20">
+                    <span>02 / Web Experience</span>
+                    <span>Starting at $8,500</span>
+                </div>
+                <div class="bg-[#3a2e27] flex-1 p-8 md:p-24 text-white flex flex-col md:flex-row gap-12 md:gap-24 items-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] mix-blend-overlay"></div>
+                    <div class="absolute -bottom-20 -right-20 text-[30vw] font-bodoni opacity-5 select-none pointer-events-none leading-none text-white">02</div>
+                    <div class="flex-1 relative z-10">
+                        <h3 class="text-6xl md:text-8xl font-bodoni italic mb-10 leading-none">Web <br> Experience</h3>
+                        <p class="text-white/70 leading-relaxed mb-12 text-lg md:text-xl max-w-xl">Immersive, high-performance websites that tell your story and convert visitors into obsessed fans.</p>
+                        <ul class="space-y-4 text-base md:text-lg opacity-60 font-light">
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> UI/UX Design</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> Custom Development</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> WebGL & GSAP Animations</li>
+                        </ul>
+                    </div>
+                    <div class="w-full md:w-[40%] aspect-[3/4] md:aspect-[4/5] rounded-[30px] overflow-hidden relative group-hover:scale-[1.02] transition duration-700">
+                        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2670&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="sticky top-12 mb-4 rounded-t-[40px] overflow-hidden shadow-2xl transform transition-transform duration-500 hover:-translate-y-4 group min-h-[85vh] flex flex-col cursor-none service-card">
+                <div class="bg-black text-white p-6 flex justify-between items-center uppercase text-sm tracking-widest relative z-20">
+                    <span>03 / Content Creation</span>
+                    <span>Starting at $3,500</span>
+                </div>
+                <div class="bg-[#111] flex-1 p-8 md:p-24 text-white flex flex-col md:flex-row gap-12 md:gap-24 items-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] mix-blend-overlay"></div>
+                    <div class="absolute -bottom-20 -right-20 text-[30vw] font-bodoni opacity-5 select-none pointer-events-none leading-none text-white">03</div>
+                    <div class="flex-1 relative z-10">
+                        <h3 class="text-6xl md:text-8xl font-bodoni italic mb-10 leading-none">Content <br> Creation</h3>
+                        <p class="text-white/70 leading-relaxed mb-12 text-lg md:text-xl max-w-xl">Photography, art direction, and social assets that capture the raw essence of your brand.</p>
+                        <ul class="space-y-4 text-base md:text-lg opacity-60 font-light">
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> Art Direction & Styling</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> Editorial Photography</li>
+                            <li class="flex items-center gap-4"><span class="w-2 h-2 bg-brand-accent rounded-full"></span> Social Media Asset Kits</li>
+                        </ul>
+                    </div>
+                    <div class="w-full md:w-[40%] aspect-[3/4] md:aspect-[4/5] rounded-[30px] overflow-hidden relative group-hover:scale-[1.02] transition duration-700">
+                        <img src="https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?q=80&w=2670&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section (Vertical Parallax List) -->
+    <section id="portfolio" class="bg-brand-dark py-32 relative overflow-hidden">
+        <div class="absolute top-20 right-10 text-[15vw] font-bodoni opacity-5 select-none pointer-events-none leading-none text-white outline-text fixed-on-scroll">WORK</div>
+        <div class="container mx-auto px-4 mb-24 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end border-b border-white/10 pb-8">
+                <div>
+                    <p class="text-xs tracking-[0.3em] uppercase text-brand-accent mb-4">Selected Works</p>
+                    <h2 class="text-5xl md:text-7xl font-bodoni text-white">RECENT <span class="italic text-brand-cream">Cases</span></h2>
+                </div>
+                <div class="hidden md:block text-right">
+                    <p class="text-white/50 text-sm max-w-xs leading-relaxed">A curation of our most impactful work. <br> Where strategy meets seduction.</p>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 max-w-6xl">
+            <!-- Case 1 -->
+            <div class="group relative mb-32 md:mb-48">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="w-full md:w-2/3 relative overflow-hidden rounded-[5px]">
+                        <div class="aspect-[16/9] overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2670&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover transform scale-110 group-hover:scale-100 transition duration-[1.5s] ease-out grayscale group-hover:grayscale-0">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/3 relative z-10 md:-ml-20 md:mt-20 bg-brand-dark/90 backdrop-blur-sm p-8 border border-white/10">
+                        <span class="text-brand-accent text-xs tracking-widest uppercase mb-4 block">01 / Branding</span>
+                        <h3 class="text-4xl md:text-5xl font-bodoni text-white mb-6 group-hover:italic transition-all duration-500">Shadow & Sage</h3>
+                        <p class="text-white/60 text-sm leading-relaxed mb-8">A complete rebrand for a luxury skincare line. We stripped away the excess to reveal the raw, organic truth of the product.</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white hover:text-brand-accent transition">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Case 2 -->
+            <div class="group relative mb-32 md:mb-48">
+                <div class="flex flex-col md:flex-row-reverse gap-12 items-center">
+                    <div class="w-full md:w-2/3 relative overflow-hidden rounded-[5px]">
+                        <div class="aspect-[16/9] overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?q=80&w=2070&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover transform scale-110 group-hover:scale-100 transition duration-[1.5s] ease-out grayscale group-hover:grayscale-0">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/3 relative z-10 md:-mr-20 md:mt-20 bg-brand-dark/90 backdrop-blur-sm p-8 border border-white/10 text-right md:text-left">
+                        <span class="text-brand-accent text-xs tracking-widest uppercase mb-4 block">02 / Web Design</span>
+                        <h3 class="text-4xl md:text-5xl font-bodoni text-white mb-6 group-hover:italic transition-all duration-500">Lunar Mark</h3>
+                        <p class="text-white/60 text-sm leading-relaxed mb-8">An immersive digital experience for a high-end architecture firm. Minimalist interface with maximum impact.</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white hover:text-brand-accent transition">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Case 3 -->
+            <div class="group relative mb-12">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="w-full md:w-2/3 relative overflow-hidden rounded-[5px]">
+                        <div class="aspect-[16/9] overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2864&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover transform scale-110 group-hover:scale-100 transition duration-[1.5s] ease-out grayscale group-hover:grayscale-0">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/3 relative z-10 md:-ml-20 md:mt-20 bg-brand-dark/90 backdrop-blur-sm p-8 border border-white/10">
+                        <span class="text-brand-accent text-xs tracking-widest uppercase mb-4 block">03 / Campaign</span>
+                        <h3 class="text-4xl md:text-5xl font-bodoni text-white mb-6 group-hover:italic transition-all duration-500">Velvet Hour</h3>
+                        <p class="text-white/60 text-sm leading-relaxed mb-8">A multi-channel campaign for a boutique hotel chain. We captured the feeling of the "golden hour" in every asset.</p>
+                        <a href="#" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-white hover:text-brand-accent transition">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Typography Section (Upgraded - Kinetic Vortex) -->
+    <section class="py-32 bg-brand-red text-brand-cream overflow-hidden relative flex items-center justify-center min-h-[60vh]">
+        <div class="absolute inset-0 z-0 graphic-grid opacity-20"></div>
+        <div class="w-full flex flex-col items-center justify-center gap-4 transform -rotate-6 scale-110">
+            <div class="whitespace-nowrap animate-marquee text-[12vw] font-bodoni leading-none opacity-80 hover:text-white transition duration-500">
+                WE DON'T FOLLOW TRENDS <span class="text-brand-dark mx-8">//</span> WE SET THEM <span class="text-brand-dark mx-8">//</span>
+            </div>
+            <div class="whitespace-nowrap animate-marquee-reverse text-[12vw] font-bodoni leading-none opacity-40 italic hover:opacity-100 transition duration-500">
+                DISRUPT THE NORM <span class="text-brand-dark mx-8">//</span> CREATE THE FUTURE <span class="text-brand-dark mx-8">//</span>
+            </div>
+            <div class="whitespace-nowrap animate-marquee text-[12vw] font-bodoni leading-none opacity-80 hover:text-white transition duration-500">
+                DESIGN IS INTELLIGENCE <span class="text-brand-dark mx-8">//</span> MADE VISIBLE <span class="text-brand-dark mx-8">//</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section (Upgraded - Dark Mode Schematic) -->
+    <section class="py-32 bg-black text-white relative overflow-hidden">
+        <div class="absolute inset-0 z-0 graphic-grid opacity-20"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 border-b border-white/10 pb-8">
+                <div>
+                    <p class="text-xs tracking-[0.3em] uppercase text-brand-accent mb-4">The Blueprint</p>
+                    <h2 class="text-5xl md:text-8xl font-bodoni text-white">HOW WE <span class="italic text-brand-red">Win</span></h2>
+                </div>
+                <div class="hidden md:block text-right">
+                    <p class="text-white/50 text-sm max-w-xs leading-relaxed">A battle-tested framework designed to eliminate guesswork and maximize impact.</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-12 left-0 w-full h-px bg-white/10 z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative group pt-12 border-t border-white/10 md:border-t-0">
+                    <div class="absolute top-0 left-0 w-full h-px bg-brand-red transform scale-x-0 group-hover:scale-x-100 transition duration-500 origin-left z-10"></div>
+                    <div class="w-4 h-4 bg-brand-red rounded-full absolute top-10 md:top-10 left-0 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 z-20 shadow-[0_0_20px_rgba(243,37,72,0.5)]"></div>
+                    <div class="text-6xl font-bodoni text-white/10 mb-6 group-hover:text-white/30 transition duration-500">01</div>
+                    <h3 class="text-2xl font-bold uppercase tracking-wider mb-4 group-hover:text-brand-accent transition duration-300">Discovery</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">We strip away the noise. Deep market analysis and competitor reconnaissance to find your unfair advantage.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative group pt-12 border-t border-white/10 md:border-t-0">
+                    <div class="absolute top-0 left-0 w-full h-px bg-brand-red transform scale-x-0 group-hover:scale-x-100 transition duration-500 origin-left z-10 delay-100"></div>
+                    <div class="w-4 h-4 bg-black border border-white/20 rounded-full absolute top-10 md:top-10 left-0 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 z-20 group-hover:bg-brand-red group-hover:border-brand-red transition duration-500"></div>
+                    <div class="text-6xl font-bodoni text-white/10 mb-6 group-hover:text-white/30 transition duration-500">02</div>
+                    <h3 class="text-2xl font-bold uppercase tracking-wider mb-4 group-hover:text-brand-accent transition duration-300">Strategy</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">The war room. We define the visual language, voice, and tactical roadmap for market domination.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative group pt-12 border-t border-white/10 md:border-t-0">
+                    <div class="absolute top-0 left-0 w-full h-px bg-brand-red transform scale-x-0 group-hover:scale-x-100 transition duration-500 origin-left z-10 delay-200"></div>
+                    <div class="w-4 h-4 bg-black border border-white/20 rounded-full absolute top-10 md:top-10 left-0 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 z-20 group-hover:bg-brand-red group-hover:border-brand-red transition duration-500"></div>
+                    <div class="text-6xl font-bodoni text-white/10 mb-6 group-hover:text-white/30 transition duration-500">03</div>
+                    <h3 class="text-2xl font-bold uppercase tracking-wider mb-4 group-hover:text-brand-accent transition duration-300">Execution</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Relentless creation. Design, development, and content production that adheres to the highest aesthetic standards.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative group pt-12 border-t border-white/10 md:border-t-0">
+                    <div class="absolute top-0 left-0 w-full h-px bg-brand-red transform scale-x-0 group-hover:scale-x-100 transition duration-500 origin-left z-10 delay-300"></div>
+                    <div class="w-4 h-4 bg-black border border-white/20 rounded-full absolute top-10 md:top-10 left-0 md:left-1/2 md:-translate-x-1/2 -translate-y-1/2 z-20 group-hover:bg-brand-red group-hover:border-brand-red transition duration-500"></div>
+                    <div class="text-6xl font-bodoni text-white/10 mb-6 group-hover:text-white/30 transition duration-500">04</div>
+                    <h3 class="text-2xl font-bold uppercase tracking-wider mb-4 group-hover:text-brand-accent transition duration-300">Launch</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Go live. We orchestrate the rollout, monitor the metrics, and optimize for maximum conversion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section (Upgraded - Magazine Cover) -->
+    <section class="py-32 bg-[#2D0A0D] text-brand-cream relative overflow-hidden">
+        <div class="absolute inset-0 z-0 graphic-grid opacity-10"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="w-full md:w-1/2 relative group perspective-1000">
+                    <div class="absolute -inset-4 border border-white/10 rounded-[5px] transform rotate-2 group-hover:rotate-0 transition duration-500"></div>
+                    <div class="relative z-10 overflow-hidden rounded-[2px] aspect-[3/4] transform group-hover:rotateY-10 transition duration-700 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=2487&auto=format&fit=crop" loading="lazy" alt="Founder" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
+                        <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/80 to-transparent">
+                            <h3 class="text-4xl font-bodoni text-white">Jamie Jackson</h3>
+                            <p class="text-xs uppercase tracking-widest text-brand-accent">Founder & Creative Director</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <p class="text-xs tracking-[0.2em] mb-6 uppercase text-brand-accent flex items-center gap-2">
+                        <span class="w-2 h-2 bg-brand-accent rounded-full"></span> The Visionary
+                    </p>
+                    <h2 class="text-6xl md:text-9xl font-bodoni leading-[0.8] mb-12 relative mix-blend-overlay opacity-50">
+                        VISION
+                    </h2>
+                    <div class="space-y-8 text-brand-cream/80 font-light leading-relaxed text-xl relative z-10 border-l border-white/10 pl-8">
+                        <p>"We are not here to play by the rules. We are here to rewrite them. SOLL is born from the desire to merge cinematic storytelling with digital precision."</p>
+                        <p>With over a decade of experience shaping narratives for global brands, Jamie brings a unique perspective that blends high fashion aesthetics with conversion-driven strategy.</p>
+                    </div>
+                    <div class="mt-16">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Signature_sample.svg" class="h-24 invert opacity-60 animate-pulse" alt="Signature">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section (Upgraded - Digital Ticker) -->
+    <section id="impact-section" class="py-32 bg-black text-white relative overflow-hidden">
+        <!-- Simple Grid Background -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#333 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 border-b border-white/20 pb-8">
+                <h2 class="text-6xl md:text-9xl font-bodoni leading-none">
+                    IMPACT <br>
+                    <span style="color: #F32548;" class="italic">Report</span>
+                </h2>
+                <p class="text-gray-400 max-w-md text-right mt-8 md:mt-0">
+                    Quantifiable success. We don't guess, we prove.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Stat 1 -->
+                <div class="border-t border-white/20 pt-8 group hover:border-[#F32548] transition-colors duration-300">
+                    <h3 class="text-6xl md:text-[8rem] font-bodoni leading-none mb-2 text-white group-hover:text-[#F32548] transition-colors duration-300 impact-number" data-target="50" data-suffix="+">0</h3>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Clients Worldwide</p>
+                </div>
+                <!-- Stat 2 -->
+                <div class="border-t border-white/20 pt-8 group hover:border-[#F32548] transition-colors duration-300">
+                    <h3 class="text-6xl md:text-[8rem] font-bodoni leading-none mb-2 text-white group-hover:text-[#F32548] transition-colors duration-300 impact-number" data-target="10" data-suffix="M">0</h3>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Revenue Generated</p>
+                </div>
+                <!-- Stat 3 -->
+                <div class="border-t border-white/20 pt-8 group hover:border-[#F32548] transition-colors duration-300">
+                    <h3 class="text-6xl md:text-[8rem] font-bodoni leading-none mb-2 text-white group-hover:text-[#F32548] transition-colors duration-300 impact-number" data-target="14" data-suffix="">0</h3>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm">Industry Awards</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (Upgraded - The Verdict) -->
+    <section class="py-32 bg-brand-cream text-brand-dark relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-24">
+                <p class="text-xs tracking-[0.2em] uppercase text-brand-accent mb-4">Testimonials</p>
+                <h2 class="text-5xl md:text-7xl font-bodoni">THE <span class="italic text-brand-red">Verdict</span></h2>
+            </div>
+            
+            <div class="relative max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white p-12 shadow-2xl border border-brand-dark/5 relative group hover:-translate-y-2 transition duration-500">
+                        <div class="text-6xl text-brand-red/20 font-serif absolute top-8 left-8">"</div>
+                        <p class="text-2xl font-bodoni leading-relaxed mb-8 relative z-10">"SOLL didn't just redesign our brand; they completely reinvented how the world sees us. Ruthless execution and impeccable taste."</p>
+                        <div class="flex items-center gap-4 border-t border-brand-dark/10 pt-6">
+                            <div class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover"></div>
+                            <div>
+                                <h4 class="font-bold uppercase tracking-widest text-xs">Elena V.</h4>
+                                <p class="text-xs text-brand-red">CMO, Velvet Hour</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-brand-dark text-brand-cream p-12 shadow-2xl relative group hover:-translate-y-2 transition duration-500 mt-0 md:mt-12">
+                        <div class="text-6xl text-white/10 font-serif absolute top-8 left-8">"</div>
+                        <p class="text-2xl font-bodoni leading-relaxed mb-8 relative z-10">"The ROI we saw after the launch was immediate. They understand luxury in the digital age better than anyone else in the game."</p>
+                        <div class="flex items-center gap-4 border-t border-white/10 pt-6">
+                            <div class="w-12 h-12 rounded-full bg-gray-700 overflow-hidden"><img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?q=80&w=200&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover"></div>
+                            <div>
+                                <h4 class="font-bold uppercase tracking-widest text-xs">Marcus T.</h4>
+                                <p class="text-xs text-brand-accent">Founder, Lunar Mark</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing (Upgraded - The Black Card) -->
+    <section class="py-32 bg-[#1a1a1a] text-white relative overflow-hidden">
+        <div class="absolute inset-0 z-0 graphic-grid opacity-5"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-end justify-between mb-20">
+                <div>
+                    <h2 class="text-5xl md:text-7xl font-bodoni text-white">INVESTMENT <span class="text-brand-red">.</span></h2>
+                </div>
+                <p class="text-white/40 text-sm uppercase tracking-widest mt-4 md:mt-0">Select your tier</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tier 1 -->
+                <div class="border border-white/10 p-10 hover:bg-white/5 transition duration-500 group relative">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-brand-red transform scale-x-0 group-hover:scale-x-100 transition duration-500"></div>
+                    <h3 class="text-3xl font-bodoni mb-2">Identity</h3>
+                    <div class="text-4xl font-light mb-8 text-brand-red">$5k<span class="text-lg text-white/40">+</span></div>
+                    <ul class="space-y-4 text-sm text-white/60 mb-12">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-brand-red rounded-full"></span>Logo Suite</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-brand-red rounded-full"></span>Brand Guidelines</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-brand-red rounded-full"></span>Typography System</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-brand-red rounded-full"></span>Social Assets</li>
+                    </ul>
+                    <a href="#contact" class="inline-block w-full py-4 border border-white/20 text-center uppercase tracking-widest text-xs hover:bg-white hover:text-black transition duration-300">Inquire</a>
+                </div>
+                <!-- Tier 2 -->
+                <div class="bg-brand-red text-white p-10 transform md:-translate-y-8 shadow-2xl relative">
+                    <div class="absolute top-4 right-4 text-[10px] uppercase tracking-widest bg-black/20 px-2 py-1">Most Popular</div>
+                    <h3 class="text-3xl font-bodoni mb-2">Experience</h3>
+                    <div class="text-4xl font-light mb-8 text-black">$8.5k<span class="text-lg text-white/40">+</span></div>
+                    <ul class="space-y-4 text-sm text-white/90 mb-12">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-black rounded-full"></span>Everything in Identity</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-black rounded-full"></span>Custom Web Design</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-black rounded-full"></span>Interactive Development</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-black rounded-full"></span>SEO Foundation</li>
+                    </ul>
+                    <a href="#contact" class="inline-block w-full py-4 bg-black text-white text-center uppercase tracking-widest text-xs hover:bg-white hover:text-black transition duration-300">Inquire</a>
+                </div>
+                <!-- Tier 3 -->
+                <div class="border border-white/10 p-10 hover:bg-white/5 transition duration-500 group relative">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-brand-red transform scale-x-0 group-hover:scale-x-100 transition duration-500"></div>
+                    <h3 class="text-3xl font-bodoni mb-2">Dominance</h3>
+                    <div class="text-4xl font-light mb-8 text-brand-red">$15k<span class="text-lg text-white/40">+</span></div>
+                    <ul class="space-y-4 text-sm text-white/60 mb-12">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-brand-red rounded-full"></span>Full Stack Experience</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-brand-red rounded-full"></span>Content Production</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-brand-red rounded-full"></span>3D Motion Graphics</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-brand-red rounded-full"></span>Launch Campaign</li>
+                    </ul>
+                    <a href="#contact" class="inline-block w-full py-4 border border-white/20 text-center uppercase tracking-widest text-xs hover:bg-white hover:text-black transition duration-300">Inquire</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (Upgraded - Giant Type) -->
+    <section class="py-32 bg-brand-cream text-brand-dark border-t border-brand-dark/5">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                <div class="md:col-span-4">
+                    <h2 class="text-6xl md:text-8xl font-bodoni leading-none sticky top-32">FAQ<span class="text-brand-red">.</span></h2>
+                </div>
+                <div class="md:col-span-8 space-y-8">
+                    <div class="group border-b border-brand-dark/10 pb-8 cursor-pointer">
+                        <h3 class="text-3xl md:text-4xl font-bodoni mb-4 group-hover:text-brand-red transition">What is your typical timeline?</h3>
+                        <p class="text-brand-dark/60 leading-relaxed max-w-2xl h-0 overflow-hidden group-hover:h-auto transition-all duration-500 opacity-0 group-hover:opacity-100">Most branding projects take 4-6 weeks. Full web experiences range from 6-10 weeks depending on complexity. We move fast, but we never rush the details.</p>
+                    </div>
+                    <div class="group border-b border-brand-dark/10 pb-8 cursor-pointer">
+                        <h3 class="text-3xl md:text-4xl font-bodoni mb-4 group-hover:text-brand-red transition">Do you work with startups?</h3>
+                        <p class="text-brand-dark/60 leading-relaxed max-w-2xl h-0 overflow-hidden group-hover:h-auto transition-all duration-500 opacity-0 group-hover:opacity-100">Absolutely. We love building brands from the ground up. If you have the vision and the budget to execute it properly, we are your partners.</p>
+                    </div>
+                    <div class="group border-b border-brand-dark/10 pb-8 cursor-pointer">
+                        <h3 class="text-3xl md:text-4xl font-bodoni mb-4 group-hover:text-brand-red transition">What are your payment terms?</h3>
+                        <p class="text-brand-dark/60 leading-relaxed max-w-2xl h-0 overflow-hidden group-hover:h-auto transition-all duration-500 opacity-0 group-hover:opacity-100">We typically require a 50% deposit to book your slot in our calendar, with the remaining 50% due upon project completion and handoff.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journal Section (Upgraded - Editorial Grid) -->
+    <section class="py-32 bg-white text-brand-dark relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-end mb-20">
+                <h2 class="text-5xl md:text-7xl font-bodoni">THE <span class="italic text-brand-red">Journal</span></h2>
+                <a href="#" class="hidden md:inline-block text-xs uppercase tracking-widest border-b border-brand-dark pb-1 hover:text-brand-red hover:border-brand-red transition">View Archive</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <article class="group cursor-pointer">
+                    <div class="overflow-hidden mb-6 aspect-[4/5] relative">
+                        <div class="absolute inset-0 bg-brand-red/20 opacity-0 group-hover:opacity-100 transition duration-500 z-10 mix-blend-multiply"></div>
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="flex items-center gap-4 text-xs uppercase tracking-widest text-brand-dark/40 mb-3">
+                        <span>Strategy</span>
+                        <span class="w-1 h-1 bg-brand-red rounded-full"></span>
+                        <span>Oct 12</span>
+                    </div>
+                    <h3 class="text-2xl font-bodoni leading-tight group-hover:text-brand-red transition">Why "Safe" Design is Killing Your Conversion Rate</h3>
+                </article>
+                <!-- Article 2 -->
+                <article class="group cursor-pointer md:mt-12">
+                    <div class="overflow-hidden mb-6 aspect-[4/5] relative">
+                        <div class="absolute inset-0 bg-brand-red/20 opacity-0 group-hover:opacity-100 transition duration-500 z-10 mix-blend-multiply"></div>
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2670&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="flex items-center gap-4 text-xs uppercase tracking-widest text-brand-dark/40 mb-3">
+                        <span>Design</span>
+                        <span class="w-1 h-1 bg-brand-red rounded-full"></span>
+                        <span>Sep 28</span>
+                    </div>
+                    <h3 class="text-2xl font-bodoni leading-tight group-hover:text-brand-red transition">The Return of Maximalism in Digital Luxury</h3>
+                </article>
+                <!-- Article 3 -->
+                <article class="group cursor-pointer md:mt-24">
+                    <div class="overflow-hidden mb-6 aspect-[4/5] relative">
+                        <div class="absolute inset-0 bg-brand-red/20 opacity-0 group-hover:opacity-100 transition duration-500 z-10 mix-blend-multiply"></div>
+                        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=2564&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="flex items-center gap-4 text-xs uppercase tracking-widest text-brand-dark/40 mb-3">
+                        <span>Culture</span>
+                        <span class="w-1 h-1 bg-brand-red rounded-full"></span>
+                        <span>Sep 15</span>
+                    </div>
+                    <h3 class="text-2xl font-bodoni leading-tight group-hover:text-brand-red transition">Building Brands That Don't Just Sell, But Seduce</h3>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer (Massive Editorial Footer) -->
+    <section id="contact" class="relative bg-black text-white overflow-hidden min-h-screen flex flex-col justify-between pt-32 pb-10">
+        <div class="absolute inset-0 z-0 graphic-grid opacity-20 pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-[60vw] h-[60vw] border border-white/5 rounded-full animate-spin-slow pointer-events-none translate-x-1/2 -translate-y-1/2"></div>
+        <div class="container mx-auto px-4 relative z-10 flex-1 flex flex-col justify-center">
+            <div class="flex flex-col md:flex-row justify-between items-start mb-24">
+                <div class="max-w-2xl">
+                    <p class="text-xs tracking-[0.3em] text-brand-accent mb-8 uppercase flex items-center gap-3"><span class="w-2 h-2 bg-brand-accent rounded-full animate-pulse"></span> Open for New Ventures</p>
+                    <h2 class="text-[12vw] md:text-[9vw] font-bodoni leading-[0.8] mb-12 tracking-tighter">LET'S BUILD <br> <span class="italic font-light text-white/50 ml-12">Something</span> <br> LEGENDARY</h2>
+                    <a href="mailto:hello@soll.agency" class="group inline-flex items-center gap-4 text-xl md:text-2xl uppercase tracking-widest border-b border-white/30 pb-2 hover:border-white transition duration-500">Start a Project <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition duration-500 text-brand-accent"></i></a>
+                </div>
+                <div class="hidden md:grid grid-cols-2 gap-x-20 gap-y-12 mt-12 md:mt-0 text-sm tracking-widest uppercase">
+                    <div><h4 class="text-white/40 mb-6 text-[10px]">Sitemap</h4><ul class="space-y-4"><li><a href="#home" class="hover:text-brand-accent transition">Home</a></li><li><a href="#about" class="hover:text-brand-accent transition">About</a></li><li><a href="#services" class="hover:text-brand-accent transition">Services</a></li><li><a href="#portfolio" class="hover:text-brand-accent transition">Work</a></li></ul></div>
+                    <div><h4 class="text-white/40 mb-6 text-[10px]">Socials</h4><ul class="space-y-4"><li><a href="#" class="hover:text-brand-accent transition">Instagram</a></li><li><a href="#" class="hover:text-brand-accent transition">LinkedIn</a></li><li><a href="#" class="hover:text-brand-accent transition">Behance</a></li><li><a href="#" class="hover:text-brand-accent transition">Twitter</a></li></ul></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/10 pt-12">
+                <div><h4 class="text-[10px] uppercase tracking-[0.2em] text-white/40 mb-4">Los Angeles</h4><p class="text-lg font-light text-white/80">1200 Arts District Blvd <br> Suite 404, CA 90013</p></div>
+                <div><h4 class="text-[10px] uppercase tracking-[0.2em] text-white/40 mb-4">Contact</h4><p class="text-lg font-light text-white/80">hello@soll.agency <br> +1 (555) 019-2834</p></div>
+                <div class="md:text-right"><h4 class="text-[10px] uppercase tracking-[0.2em] text-white/40 mb-4">Local Time</h4><p class="text-lg font-light text-white/80" id="local-time">00:00 AM PST</p></div>
+            </div>
+        </div>
+        <div class="w-full overflow-hidden mt-20 border-t border-white/10 pt-4">
+            <h1 class="text-[25vw] font-bodoni leading-none text-center text-white/5 select-none pointer-events-none tracking-tighter">SOLL AGENCY</h1>
+            <div class="flex justify-between px-4 text-[10px] uppercase tracking-widest text-white/20 mt-[-4vw] relative z-10"><span>&copy; 2027 Soll Agency</span><span>All Rights Reserved</span><span>Privacy Policy</span></div>
+        </div>
+    </section>
+
+    </div> <!-- End Main Content Wrapper -->
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
